@@ -26,7 +26,7 @@ const cards = [
   {
     href: "/admission",
     title: "Admission et permis",
-    text: "Québec, Ontario, autres provinces, puis le permis d’études auprès d’IRCC.",
+    text: "De l’école désignée au permis d’études, puis vers la résidence permanente.",
     image: "/images/college-students-3990783_1280.jpg",
     alt: "Étudiants qui marchent sur un campus",
   },
@@ -48,9 +48,9 @@ const cards = [
 
 const steps = [
   { n: "01", title: "Avant", text: "Projet, école, budget, preuves de fonds.", href: "/etudier" },
-  { n: "02", title: "Admission", text: "Province, dossier, lettre d’acceptation.", href: "/admission" },
+  { n: "02", title: "Admission", text: "Lettre d’acceptation, puis permis d’études.", href: "/admission" },
   { n: "03", title: "Sur place", text: "Logement, ville, rythme de vie.", href: "/logement" },
-  { n: "04", title: "Après", text: "Permis postdiplôme et suite du parcours.", href: "/etudier#apres" },
+  { n: "04", title: "Après", text: "Permis postdiplôme, puis résidence permanente.", href: "/admission#residence" },
 ];
 
 export default function HomePage() {

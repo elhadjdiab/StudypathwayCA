@@ -67,9 +67,12 @@ export default function EtudierPage() {
         <h2 id="budget">Planifier le budget</h2>
         <p>
           Les études au Canada sont un vrai investissement. IRCC exige une{" "}
-          <Outbound href={official.documents}>preuve de fonds</Outbound> distincte des droits
-          de scolarité. Ce minimum a beaucoup augmenté et il est révisé. Vérifie le montant
-          de l’année où tu déposes la demande.
+          <Outbound href={official.funds}>preuve de fonds</Outbound> qui couvre la scolarité,
+          le transport et la subsistance, sans compter sur un emploi au Canada. Hors Québec,
+          pour une demande déposée le 1er septembre 2026 ou après, la subsistance d’une
+          personne est fixée à 23&nbsp;448&nbsp;$ pour la première année, scolarité et
+          transport en plus. Le détail est dans le{" "}
+          <a href="/admission#documents">parcours d’admission</a>.
         </p>
         <ul>
           <li>Droits de scolarité, selon l’école et la province.</li>
@@ -78,12 +81,12 @@ export default function EtudierPage() {
         </ul>
         <Callout title="Le travail étudiant ne finance pas tout le programme">
           <p>
-            Le permis d’études permet de travailler hors campus un nombre d’heures limité
-            pendant les sessions, et à temps plein pendant les congés prévus au calendrier.
-            Ce plafond a déjà été de 20&nbsp;heures, puis de 24. Il est fixé par{" "}
-            <Outbound href={official.work}>IRCC</Outbound> et peut changer. Travailler aide
-            pour les courses et le transport. Ce n’est pas un plan pour payer scolarité et
-            loyer en même temps.
+            Avec la condition écrite sur le permis, IRCC autorise jusqu’à 24&nbsp;heures
+            par semaine hors campus pendant les sessions, et un horaire sans plafond pendant
+            les congés prévus au calendrier. Le détail est sur la page{" "}
+            <Outbound href={official.workOffCampus}>travailler hors campus</Outbound>.
+            Ce revenu aide pour les courses et le transport. Il ne remplace pas la preuve
+            de fonds.
           </p>
         </Callout>
         <p>D’autres pistes, à vérifier une par une :</p>
@@ -106,13 +109,13 @@ export default function EtudierPage() {
         <h2 id="apres">Après le diplôme</h2>
         <p>
           Le <Outbound href={official.pgwp}>permis de travail postdiplôme</Outbound> permet,
-          sous conditions, de travailler au Canada une fois les études terminées. Certaines
-          voies mènent ensuite vers la résidence permanente. La durée du permis et les
-          programmes admissibles dépendent de la formation : confirme-les avant de choisir
-          l’école, pas après.
+          sous conditions, de travailler au Canada une fois les études terminées. La durée,
+          le niveau de langue et, pour plusieurs programmes, le domaine d’études se
+          vérifient avant de choisir l’école. Ensuite, la résidence permanente se demande
+          à part, par Entrée express, une province, ou le Québec.
         </p>
         <p>
-          La suite du dossier, province par province, est dans la page{" "}
+          L’ordre complet, de la lettre d’acceptation jusqu’à ces voies, est dans la page{" "}
           <a href="/admission">processus d’admission</a>.
         </p>
       </div>

@@ -22,7 +22,7 @@ export const searchIndex: SearchDoc[] = [
     title: "Planifier le budget",
     href: "/etudier#budget",
     section: "Étudier au Canada",
-    text: "Droits de scolarité, preuve de fonds IRCC, logement, travail hors campus, bourses et prêts. Ne pas compter sur le travail pour tout payer.",
+    text: "Droits de scolarité, preuve de fonds IRCC, 23448 dollars de subsistance hors Québec, logement, travail hors campus, bourses et prêts.",
   },
   {
     title: "Préparer les documents",
@@ -37,10 +37,28 @@ export const searchIndex: SearchDoc[] = [
     text: "Permis de travail postdiplôme PGWP, résidence permanente, marché de l’emploi.",
   },
   {
-    title: "Permis d’études et CAQ",
+    title: "Ordre du parcours d’admission",
+    href: "/admission#eed",
+    section: "Admission",
+    text: "Établissement désigné, lettre d’acceptation, lettre d’attestation provinciale ou CAQ, preuve de fonds, permis d’études IRCC.",
+  },
+  {
+    title: "Lettre d’attestation et CAQ",
+    href: "/admission#attestation",
+    section: "Admission",
+    text: "LAP ou LAT dans la plupart des provinces. Certificat d’acceptation du Québec avant le permis d’études. Exemption de LAP pour une maîtrise ou un doctorat dans un établissement public.",
+  },
+  {
+    title: "Preuve de fonds du permis d’études",
+    href: "/admission#documents",
+    section: "Admission",
+    text: "Scolarité, transport et subsistance. 23448 dollars par année pour une personne hors Québec si la demande est déposée le 1er septembre 2026 ou après. Le Québec a son propre barème.",
+  },
+  {
+    title: "Demander le permis d’études",
     href: "/admission#permis",
     section: "Admission",
-    text: "Établissement désigné, lettre d’acceptation, preuve de fonds, attestation provinciale, CAQ pour le Québec.",
+    text: "Demande en ligne à IRCC, frais de 150 dollars, lettre d’acceptation vérifiée par l’école, délai selon le pays.",
   },
   {
     title: "Admission au Québec",
@@ -59,6 +77,18 @@ export const searchIndex: SearchDoc[] = [
     href: "/admission#autres",
     section: "Admission",
     text: "Colombie-Britannique, Alberta, Saskatchewan, Manitoba, Nouvelle-Écosse, Nouveau-Brunswick. UBC, Calgary, Dalhousie.",
+  },
+  {
+    title: "Permis de travail postdiplôme",
+    href: "/admission#ptpd",
+    section: "Admission",
+    text: "PTPD après le diplôme. Durée selon le programme, NCLC 7 ou 5, domaine d’études pour plusieurs programmes non menant à un grade.",
+  },
+  {
+    title: "Résidence permanente après les études",
+    href: "/admission#residence",
+    section: "Admission",
+    text: "Entrée express, catégorie de l’expérience canadienne, Programme des candidats des provinces. Au Québec, Arrima et Programme de sélection des travailleurs qualifiés. Le PEQ est fermé depuis le 31 octobre 2026.",
   },
   {
     title: "Types de logements",

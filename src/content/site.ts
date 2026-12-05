@@ -22,7 +22,7 @@ export const guides: GuideLink[] = [
   {
     href: "/admission",
     label: "Admission",
-    description: "Québec, Ontario et les autres provinces.",
+    description: "École, lettre d’acceptation, permis d’études, puis résidence permanente.",
   },
   {
     href: "/logement",
@@ -52,8 +52,24 @@ export const official = {
     "https://www.canada.ca/fr/immigration-refugies-citoyennete/services/etudier-canada/permis-etudes.html",
   documents:
     "https://www.canada.ca/fr/immigration-refugies-citoyennete/services/etudier-canada/permis-etudes/obtenir-documents.html",
+  funds:
+    "https://www.canada.ca/fr/immigration-refugies-citoyennete/services/etudier-canada/permis-etudes/obtenir-documents/preuve-ressources-financieres.html",
+  pal: "https://www.canada.ca/fr/immigration-refugies-citoyennete/services/etudier-canada/permis-etudes/obtenir-documents/lettre-attestation-provinciale.html",
+  apply:
+    "https://www.canada.ca/fr/immigration-refugies-citoyennete/services/etudier-canada/permis-etudes/presenter-demande.html",
   work: "https://www.canada.ca/fr/immigration-refugies-citoyennete/services/etudier-canada/travail.html",
-  pgwp: "https://www.canada.ca/fr/immigration-refugies-citoyennete/services/etudier-canada/travail/apres-diplome.html",
+  workOffCampus:
+    "https://www.canada.ca/fr/immigration-refugies-citoyennete/services/etudier-canada/travail/travailler-hors-campus.html",
+  pgwp: "https://www.canada.ca/fr/immigration-refugies-citoyennete/services/etudier-canada/travail/apres-obtention-diplome/au-sujet.html",
+  pgwpEligibility:
+    "https://www.canada.ca/fr/immigration-refugies-citoyennete/services/etudier-canada/travail/apres-obtention-diplome/admissibilite.html",
+  expressEntry:
+    "https://www.canada.ca/fr/immigration-refugies-citoyennete/services/immigrer-canada/entree-express.html",
+  cec: "https://ircc.canada.ca/francais/centre-aide/reponse.asp?qnum=519",
+  pnp: "https://www.canada.ca/fr/immigration-refugies-citoyennete/services/immigrer-canada/candidats-provinces.html",
+  caq: "https://www.quebec.ca/education/etudier-quebec/demande-selection-temporaire",
+  pstq: "https://www.quebec.ca/immigration/permanente/choisir-quebec",
+  peq: "https://www.quebec.ca/immigration/permanente/travailleurs-qualifies/programme-experience-quebecoise/a-propos",
   sram: "https://www.sram.qc.ca",
   ouac: "https://www.ouac.on.ca",
   collegesOntario: "https://www.ontariocolleges.ca",
