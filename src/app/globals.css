@@ -1,0 +1,188 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #f3eee6;
+  --paper-2: #fffaf4;
+  --ink: #1c1612;
+  --ink-soft: #5e534b;
+  --maple: #c8102e;
+  --maple-deep: #8d1022;
+  --line: #e3d8cb;
+  --gold: #8d6a3f;
+  color-scheme: light;
+}
+
+.dark {
+  --paper: #12100e;
+  --paper-2: #1c1916;
+  --ink: #f6f1ea;
+  --ink-soft: #cfc3b6;
+  --maple: #ff4d5e;
+  --maple-deep: #ffb3ba;
+  --line: #3a332c;
+  --gold: #e2c08a;
+  color-scheme: dark;
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-maple: var(--maple);
+  --color-maple-deep: var(--maple-deep);
+  --color-line: var(--line);
+  --color-gold: var(--gold);
+  --font-sans: var(--font-body), "Source Sans 3", sans-serif;
+  --font-display: var(--font-display), Georgia, serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body), "Source Sans 3", sans-serif;
+}
+
+h1,
+h2,
+h3,
+[id] {
+  scroll-margin-top: 5.5rem;
+}
+
+:focus-visible {
+  outline: 2px solid var(--maple);
+  outline-offset: 3px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border-radius: 999px;
+  padding: 0.8rem 1.25rem;
+  font-weight: 650;
+  line-height: 1;
+}
+
+.btn-primary {
+  background: var(--maple);
+  color: white;
+}
+
+.btn-primary:hover {
+  background: var(--maple-deep);
+}
+
+.dark .btn-primary:hover {
+  color: #1c1612;
+}
+
+.btn-ghost {
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+}
+
+.btn-ghost:hover {
+  border-color: var(--maple);
+  color: var(--maple);
+}
+
+.prose-guide {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  color: var(--ink-soft);
+  font-size: 1.075rem;
+  line-height: 1.7;
+}
+
+.prose-guide h2 {
+  margin-top: 2.2rem;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 1.9rem;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.prose-guide h3 {
+  margin-top: 1.4rem;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 1.35rem;
+  color: var(--ink);
+}
+
+.prose-guide strong {
+  color: var(--ink);
+  font-weight: 650;
+}
+
+.prose-guide a {
+  color: var(--maple);
+  font-weight: 650;
+  text-underline-offset: 3px;
+}
+
+.prose-guide ul,
+.prose-guide ol {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding-left: 1.2rem;
+}
+
+.prose-guide ul {
+  list-style: disc;
+}
+
+.prose-guide ol {
+  list-style: decimal;
+}
+
+.rent-table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.rent-table th,
+.rent-table td {
+  border-bottom: 1px solid var(--line);
+  padding: 0.75rem 0.85rem;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.rent-table th {
+  background: var(--maple);
+  color: white;
+  font-weight: 650;
+}
+
+.rent-table tr:nth-child(even) td {
+  background: color-mix(in srgb, var(--paper) 70%, var(--paper-2));
+}
+
+dialog.search-dialog {
+  width: min(640px, calc(100% - 1.5rem));
+  margin: 12vh auto auto;
+  border: 1px solid var(--line);
+  border-radius: 1.1rem;
+  background: var(--paper-2);
+  color: var(--ink);
+  padding: 0;
+  box-shadow: 0 24px 60px rgba(28, 22, 18, 0.25);
+}
+
+dialog.search-dialog::backdrop {
+  background: rgba(28, 22, 18, 0.45);
+}
