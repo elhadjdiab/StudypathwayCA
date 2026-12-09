@@ -1,4 +1,5 @@
 import { Callout } from "@/components/Callout";
+import { GuidePager, GuideTrail } from "@/components/GuideSequence";
 import { PageHeader } from "@/components/PageHeader";
 import { pageMetadata } from "@/lib/seo";
 
@@ -31,6 +32,7 @@ export default function LogementPage() {
         title="Comprendre le logement au Canada"
         lede="Le vocabulaire des annonces n’est pas le même partout. Au Québec, le chiffre d’un 3½ parle du nombre de pièces, pas du nombre de chambres."
       />
+      <GuideTrail href="/logement" />
       <div className="prose-guide">
         <h2 id="types">Types courants</h2>
         <ul>
@@ -57,7 +59,23 @@ export default function LogementPage() {
             descend souvent en dessous.
           </p>
         </Callout>
-        <div className="overflow-x-auto border border-line">
+        <ul className="rent-cards grid gap-3 md:hidden">
+          {rents.map((row) => (
+            <li key={row[1]} className="border border-line bg-paper-2 p-4">
+              <p className="font-display text-xl text-ink">{row[1]}</p>
+              <p className="text-sm text-ink-soft">{row[0]}</p>
+              <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
+                {["Studio", "3½", "4½", "5½"].map((label, index) => (
+                  <div key={label}>
+                    <dt className="text-ink-soft">{label}</dt>
+                    <dd className="text-ink">{row[index + 2]} $</dd>
+                  </div>
+                ))}
+              </dl>
+            </li>
+          ))}
+        </ul>
+        <div className="hidden overflow-x-auto border border-line md:block">
           <table className="rent-table">
             <thead>
               <tr>
@@ -102,6 +120,7 @@ export default function LogementPage() {
           <a href="/cout-de-la-vie">coût de la vie</a>.
         </p>
       </div>
+      <GuidePager href="/logement" />
     </article>
   );
 }

@@ -1,5 +1,6 @@
 import { Callout } from "@/components/Callout";
 import { Outbound } from "@/components/Outbound";
+import { GuidePager, GuideTrail } from "@/components/GuideSequence";
 import { PageHeader } from "@/components/PageHeader";
 import { official } from "@/content/site";
 import { pageMetadata } from "@/lib/seo";
@@ -22,6 +23,7 @@ export default function EtudierPage() {
         title="Étudier au Canada"
         lede="Avant de déposer un dossier, il faut un projet clair, une école admissible et un budget qui tient sans miracle."
       />
+      <GuideTrail href="/etudier" />
       <div className="prose-guide">
         <h2 id="projet">Définir son projet d’études</h2>
         <p>
@@ -119,6 +121,7 @@ export default function EtudierPage() {
           <a href="/admission">processus d’admission</a>.
         </p>
       </div>
+      <GuidePager href="/etudier" />
     </article>
   );
 }

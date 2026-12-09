@@ -7,7 +7,6 @@ const personPattern = /^[\p{L}][\p{L}\s'’-]*$/u;
 
 export function ContactForm() {
   const [error, setError] = useState<string | null>(null);
-  const [sent, setSent] = useState(false);
 
   function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -20,22 +19,18 @@ export function ContactForm() {
 
     if (!personPattern.test(nom) || nom.length < 2) {
       setError("Le nom doit contenir au moins deux lettres.");
-      setSent(false);
       return;
     }
     if (!personPattern.test(prenom) || prenom.length < 2) {
       setError("Le prénom doit contenir au moins deux lettres.");
-      setSent(false);
       return;
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       setError("Entre une adresse courriel valide.");
-      setSent(false);
       return;
     }
     if (message.length < 10) {
       setError("Le message doit faire au moins dix caractères.");
-      setSent(false);
       return;
     }
 
@@ -43,15 +38,10 @@ export function ContactForm() {
     const url = `mailto:${site.email}?subject=${encodeURIComponent("Message — StudyPathwayCA")}&body=${encodeURIComponent(body)}`;
     window.location.href = url;
     setError(null);
-    setSent(true);
   }
 
   return (
     <form onSubmit={onSubmit} className="mt-8 space-y-4" noValidate>
-      <p className="text-sm text-ink-soft">
-        Rien n’est enregistré sur le site. À l’envoi, ton application de courriel s’ouvre
-        avec le message adressé à {site.email}.
-      </p>
       <Field id="nom" label="Nom" autoComplete="family-name" />
       <Field id="prenom" label="Prénom" autoComplete="given-name" />
       <Field id="email" label="Courriel" type="email" autoComplete="email" />
@@ -73,13 +63,8 @@ export function ContactForm() {
           {error}
         </p>
       ) : null}
-      {sent ? (
-        <p role="status" className="text-ink">
-          Le courriel est prêt dans ton application. Il reste à l’envoyer.
-        </p>
-      ) : null}
       <button type="submit" className="btn btn-primary">
-        Préparer le courriel
+        Envoyer
       </button>
     </form>
   );

@@ -11,7 +11,7 @@ export function Footer() {
           <p className="mt-3 max-w-xs text-ink-soft">{site.description}</p>
         </div>
         <div>
-          <p className="text-xs font-semibold tracking-[0.16em] text-gold uppercase">Guides</p>
+          <p className="text-xs font-semibold tracking-[0.16em] text-maple uppercase">Guides</p>
           <ul className="mt-3 space-y-2">
             {guides.map((guide) => (
               <li key={guide.href}>
@@ -23,7 +23,7 @@ export function Footer() {
           </ul>
         </div>
         <div>
-          <p className="text-xs font-semibold tracking-[0.16em] text-gold uppercase">Contact</p>
+          <p className="text-xs font-semibold tracking-[0.16em] text-maple uppercase">Contact</p>
           <p className="mt-3">
             <a href={`mailto:${site.email}`} className="text-ink hover:text-maple">
               {site.email}
@@ -42,7 +42,7 @@ export function Footer() {
         </div>
       </div>
       <p className="border-t border-line px-5 py-4 text-center text-sm text-ink-soft">
-        © 2026 {site.name}. Les montants cités sont indicatifs et doivent être vérifiés à la source.
+        © 2026 {site.name}.
       </p>
     </footer>
   );

@@ -166,7 +166,7 @@ export const searchIndex: SearchDoc[] = [
     title: "Écrire à StudyPathwayCA",
     href: "/contact",
     section: "Contact",
-    text: "Formulaire de contact. Le message s’ouvre dans ton application de courriel.",
+    text: "Question sur un guide, une ville ou un dossier d’admission.",
   },
 ];
 

@@ -13,7 +13,6 @@ const pages: Array<{
   { path: "/cout-de-la-vie", priority: 0.8, changeFrequency: "monthly" },
   { path: "/villes", priority: 0.8, changeFrequency: "monthly" },
   { path: "/culture", priority: 0.7, changeFrequency: "monthly" },
-  { path: "/blog", priority: 0.6, changeFrequency: "monthly" },
   { path: "/contact", priority: 0.4, changeFrequency: "yearly" },
 ];
 

@@ -1,3 +1,4 @@
+import { GuidePager, GuideTrail } from "@/components/GuideSequence";
 import { PageHeader } from "@/components/PageHeader";
 import { pageMetadata } from "@/lib/seo";
 
@@ -19,6 +20,7 @@ export default function CoutPage() {
         title="Garder un budget qui tient"
         lede="Le coût de la vie change avec la ville, le quartier, la saison et la façon de sortir. Le loyer n’est qu’une ligne parmi d’autres."
       />
+      <GuideTrail href="/cout-de-la-vie" />
       <div className="prose-guide">
         <h2 id="facteurs">Ce qui fait bouger les dépenses</h2>
         <ul>
@@ -72,6 +74,7 @@ export default function CoutPage() {
           </li>
         </ul>
       </div>
+      <GuidePager href="/cout-de-la-vie" />
     </article>
   );
 }

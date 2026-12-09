@@ -1,5 +1,5 @@
-import Image from "next/image";
 import { Callout } from "@/components/Callout";
+import { GuidePager, GuideTrail } from "@/components/GuideSequence";
 import { Outbound } from "@/components/Outbound";
 import { PageHeader } from "@/components/PageHeader";
 import { official } from "@/content/site";
@@ -42,8 +42,9 @@ export default function AdmissionPage() {
         title="Processus d’admission"
         lede="L’école accepte d’abord le dossier. IRCC décide ensuite du permis d’études. La résidence permanente, quand elle est possible, se demande après les études, par un programme distinct."
       />
+      <GuideTrail href="/admission" />
 
-      <nav aria-label="Ordre du parcours" className="border border-line">
+      <nav aria-label="Étapes de l’admission" className="mt-8 border border-line">
         <ol>
           {pathway.map((step) => (
             <li key={step.href} className="border-b border-line last:border-b-0">
@@ -72,7 +73,6 @@ export default function AdmissionPage() {
           sa durée et, pour plusieurs formations autres qu’un baccalauréat, une maîtrise ou
           un doctorat, le domaine d’études comptent dès le dépôt du permis d’études.
         </p>
-
         <h2 id="lettre">2. Obtenir la lettre d’acceptation</h2>
         <p>
           Chaque école fixe ses pièces, ses seuils de langue et ses dates. La{" "}
@@ -152,7 +152,6 @@ export default function AdmissionPage() {
         <p>
           Si les documents ne sont ni en français ni en anglais, prévois une traduction.
         </p>
-
         <h2 id="attestation">3. Obtenir le CAQ ou la lettre d’attestation</h2>
         <p>
           La lettre d’acceptation ne suffit pas, dans la plupart des cas, pour ouvrir la
@@ -187,7 +186,6 @@ export default function AdmissionPage() {
             propres exemptions, détaillées sur la page d’IRCC.
           </p>
         </Callout>
-
         <h2 id="documents">4. Réunir les documents et la preuve de fonds</h2>
         <p>
           <Outbound href={official.documents}>IRCC</Outbound> demande, selon la situation :
@@ -229,7 +227,6 @@ export default function AdmissionPage() {
             explication affaiblit le dossier.
           </p>
         </Callout>
-
         <h2 id="permis">5. Demander le permis d’études à IRCC</h2>
         <p>
           La demande se fait <Outbound href={official.apply}>en ligne</Outbound>, que tu sois
@@ -249,7 +246,6 @@ export default function AdmissionPage() {
           faite de l’extérieur du Canada. Le permis approuvé nomme l’établissement où tu
           es autorisé à étudier.
         </p>
-
         <h2 id="etudes">6. Étudier en respectant le permis</h2>
         <p>
           Le permis autorise les études dans l’établissement désigné, aux conditions qui y
@@ -266,7 +262,6 @@ export default function AdmissionPage() {
           de 150 jours consécutifs et de 180 jours par année civile. Un congé autorisé ou
           un changement d’école sans être aux études interrompt ce droit.
         </p>
-
         <h2 id="ptpd">7. Demander le permis de travail postdiplôme</h2>
         <p>
           Le <Outbound href={official.pgwp}>permis de travail postdiplôme</Outbound> (PTPD)
@@ -310,7 +305,6 @@ export default function AdmissionPage() {
           admissibles change avec les pénuries de main-d’œuvre : elle se vérifie sur la
           page d’admissibilité avant de choisir le programme, pas le jour du diplôme.
         </p>
-
         <h2 id="residence">8. Viser la résidence permanente</h2>
         <p>
           Le permis d’études et le PTPD sont temporaires. La résidence permanente passe par
@@ -363,7 +357,7 @@ export default function AdmissionPage() {
         </p>
       </div>
 
-      <section className="mt-12">
+      <section id="campus" className="mt-12">
         <h2 className="font-display text-3xl text-ink">Quatre campus à ouvrir</h2>
         <p className="mt-3 text-ink-soft">
           Ces quatre écoles sont des établissements désignés. Leur site donne les programmes,
@@ -372,60 +366,44 @@ export default function AdmissionPage() {
         <div className="mt-5 grid gap-4 sm:grid-cols-2">
           <Campus
             href="https://www.ulaval.ca/"
-            image="/images/TypingPC.jpg"
-            alt="Personne qui travaille sur un ordinateur"
             title="Université Laval"
             text="Québec. Dossier déposé auprès de l’université, puis CAQ."
           />
           <Campus
             href="https://www.umontreal.ca/"
-            image="/images/Montreal.jpg"
-            alt="Vue de Montréal"
             title="Université de Montréal"
             text="Montréal. Admission directe, puis certificat d’acceptation du Québec."
           />
           <Campus
             href="https://www.utoronto.ca/"
-            image="/images/UToronto.jpg"
-            alt="Campus de l’Université de Toronto"
             title="Université de Toronto"
             text="Admission universitaire via le OUAC, puis lettre d’attestation de l’Ontario."
           />
           <Campus
             href="https://www.ubc.ca/"
-            image="/images/Vancouver.jpg"
-            alt="Bord de mer à Vancouver"
             title="Université de la Colombie-Britannique"
             text="Vancouver. Demande auprès de l’école, puis lettre d’attestation provinciale."
           />
         </div>
       </section>
+      <GuidePager href="/admission" />
     </article>
   );
 }
 
 function Campus({
   href,
-  image,
-  alt,
   title,
   text,
 }: {
   href: string;
-  image: string;
-  alt: string;
   title: string;
   text: string;
 }) {
   return (
-    <a href={href} target="_blank" rel="noopener noreferrer" className="group border border-line bg-paper-2">
-      <div className="relative aspect-[16/10]">
-        <Image src={image} alt={alt} fill sizes="(min-width: 640px) 40vw, 100vw" className="object-cover" />
-      </div>
-      <div className="p-4">
-        <h3 className="font-display text-xl text-ink group-hover:text-maple">{title}</h3>
-        <p className="mt-1 text-sm text-ink-soft">{text}</p>
-      </div>
+    <a href={href} target="_blank" rel="noopener noreferrer" className="group border border-line bg-paper-2 p-4">
+      <h3 className="font-display text-xl text-ink group-hover:text-maple">{title}</h3>
+      <p className="mt-1 text-sm text-ink-soft">{text}</p>
     </a>
   );
 }

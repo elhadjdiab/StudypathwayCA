@@ -48,9 +48,6 @@ export function SearchDialog({
         <h2 id={titleId} className="font-display text-2xl text-ink">
           Rechercher un guide
         </h2>
-        <p className="mt-1 text-sm text-ink-soft">
-          La recherche parcourt les pages du site, dans ton navigateur.
-        </p>
         <input
           ref={inputRef}
           value={query}
@@ -81,7 +78,7 @@ function Result({ doc, onNavigate }: { doc: SearchDoc; onNavigate: () => void })
         onNavigate={onNavigate}
         className="block border border-line px-3 py-3 hover:border-maple"
       >
-        <span className="text-xs font-semibold tracking-wide text-gold uppercase">
+        <span className="text-xs font-semibold tracking-wide text-maple uppercase">
           {doc.section}
         </span>
         <span className="mt-1 block font-semibold text-ink">{doc.title}</span>

@@ -43,7 +43,9 @@ export function Header() {
         </Link>
 
         <nav className="ml-6 hidden items-center gap-1 lg:flex" aria-label="Principale">
-          <NavLink href="/">Accueil</NavLink>
+          <NavLink href="/" pathname={pathname}>
+            Accueil
+          </NavLink>
           <div
             className="relative"
             onMouseEnter={() => setGuidesPath(pathname)}
@@ -51,7 +53,7 @@ export function Header() {
           >
             <button
               type="button"
-              className="px-3 py-2 text-ink hover:text-maple"
+              className={`px-3 py-2 ${guides.some((guide) => guide.href === pathname) ? "font-semibold text-maple" : "text-ink hover:text-maple"}`}
               aria-expanded={guidesOpen}
               onClick={() => setGuidesPath(guidesOpen ? null : pathname)}
             >
@@ -64,17 +66,21 @@ export function Header() {
                     key={guide.href}
                     href={guide.href}
                     className="block px-3 py-2 hover:bg-paper"
+                    aria-current={pathname === guide.href ? "page" : undefined}
                     onNavigate={() => setGuidesPath(null)}
                   >
-                    <span className="block font-semibold text-ink">{guide.label}</span>
+                    <span className={`block font-semibold ${pathname === guide.href ? "text-maple" : "text-ink"}`}>
+                      {guide.label}
+                    </span>
                     <span className="block text-sm text-ink-soft">{guide.description}</span>
                   </Link>
                 ))}
               </div>
             ) : null}
           </div>
-          <NavLink href="/blog">Blog</NavLink>
-          <NavLink href="/contact">Contact</NavLink>
+          <NavLink href="/contact" pathname={pathname}>
+            Contact
+          </NavLink>
         </nav>
 
         <div className="ml-auto flex items-center gap-1">
@@ -109,24 +115,32 @@ export function Header() {
           className="fixed inset-x-0 bottom-0 top-20 z-30 overflow-auto border-t border-line bg-paper px-5 py-4 lg:hidden"
           aria-label="Mobile"
         >
-          <Link href="/" className="block py-3 text-lg text-ink" onNavigate={() => setMenuPath(null)}>
+          <Link
+            href="/"
+            className={`block py-3 text-lg ${pathname === "/" ? "font-semibold text-maple" : "text-ink"}`}
+            aria-current={pathname === "/" ? "page" : undefined}
+            onNavigate={() => setMenuPath(null)}
+          >
             Accueil
           </Link>
-          <p className="pt-3 text-xs font-semibold tracking-[0.16em] text-gold uppercase">Guides</p>
+          <p className="pt-3 text-xs font-semibold tracking-[0.16em] text-maple uppercase">Guides</p>
           {guides.map((guide) => (
             <Link
               key={guide.href}
               href={guide.href}
-              className="block py-3 text-lg text-ink"
+              className={`block py-3 text-lg ${pathname === guide.href ? "font-semibold text-maple" : "text-ink"}`}
+              aria-current={pathname === guide.href ? "page" : undefined}
               onNavigate={() => setMenuPath(null)}
             >
               {guide.label}
             </Link>
           ))}
-          <Link href="/blog" className="block py-3 text-lg text-ink" onNavigate={() => setMenuPath(null)}>
-            Blog
-          </Link>
-          <Link href="/contact" className="block py-3 text-lg text-ink" onNavigate={() => setMenuPath(null)}>
+          <Link
+            href="/contact"
+            className={`block py-3 text-lg ${pathname === "/contact" ? "font-semibold text-maple" : "text-ink"}`}
+            aria-current={pathname === "/contact" ? "page" : undefined}
+            onNavigate={() => setMenuPath(null)}
+          >
             Contact
           </Link>
         </nav>
@@ -135,9 +149,14 @@ export function Header() {
   );
 }
 
-function NavLink({ href, children }: { href: string; children: string }) {
+function NavLink({ href, pathname, children }: { href: string; pathname: string; children: string }) {
+  const active = pathname === href;
   return (
-    <Link href={href} className="px-3 py-2 text-ink hover:text-maple">
+    <Link
+      href={href}
+      aria-current={active ? "page" : undefined}
+      className={active ? "px-3 py-2 font-semibold text-maple" : "px-3 py-2 text-ink hover:text-maple"}
+    >
       {children}
     </Link>
   );

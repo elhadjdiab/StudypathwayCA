@@ -14,7 +14,7 @@ export function PageHeader({
   path: string;
 }) {
   return (
-    <header className="mx-auto max-w-3xl px-5 pt-12 pb-2">
+    <header className="pt-12 pb-2">
       <JsonLd data={breadcrumbJsonLd(path, title)} />
       <nav aria-label="Fil d’Ariane" className="text-sm text-ink-soft">
         <Link href="/" className="hover:text-maple">

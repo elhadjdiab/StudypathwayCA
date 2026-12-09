@@ -1,3 +1,4 @@
+import { GuidePager, GuideTrail } from "@/components/GuideSequence";
 import { PageHeader } from "@/components/PageHeader";
 import { pageMetadata } from "@/lib/seo";
 
@@ -19,6 +20,7 @@ export default function CulturePage() {
         title="La culture canadienne, au quotidien"
         lede="Le Canada est large et mélangé. Quelques habitudes reviennent pourtant d’une ville à l’autre, et elles rendent les premières semaines plus simples."
       />
+      <GuideTrail href="/culture" />
       <div className="prose-guide">
         <h2 id="diversite">Diversité</h2>
         <p>
@@ -65,6 +67,7 @@ export default function CulturePage() {
           question est bien vu.
         </p>
       </div>
+      <GuidePager href="/culture" />
     </article>
   );
 }

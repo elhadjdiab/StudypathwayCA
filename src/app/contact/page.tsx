@@ -5,7 +5,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "Contacter StudyPathwayCA",
   description:
-    "Une question sur les études au Canada ? Écris à StudyPathwayCA. Le message s’ouvre dans ton application de courriel.",
+    "Une question sur les études au Canada ? Écris à StudyPathwayCA.",
   path: "/contact",
 });
 

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { GuidePager, GuideTrail } from "@/components/GuideSequence";
 import { PageHeader } from "@/components/PageHeader";
 import { pageMetadata } from "@/lib/seo";
 
@@ -73,6 +74,7 @@ export default function VillesPage() {
         title="Cinq villes pour commencer"
         lede="Chaque ville a son prix, sa langue du quotidien et son hiver. Le bon choix est celui qui tient avec ton programme et ton budget, pas seulement avec la photo."
       />
+      <GuideTrail href="/villes" />
       <div className="mt-8 space-y-10">
         {cities.map((city) => (
           <section id={city.id} key={city.id} className="border border-line bg-paper-2">
@@ -99,6 +101,7 @@ export default function VillesPage() {
           </section>
         ))}
       </div>
+      <GuidePager href="/villes" />
     </article>
   );
 }

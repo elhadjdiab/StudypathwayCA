@@ -1,26 +1,24 @@
 @import "tailwindcss";
 
 :root {
-  --paper: #f3eee6;
-  --paper-2: #fffaf4;
-  --ink: #1c1612;
-  --ink-soft: #5e534b;
+  --paper: #f7f2ea;
+  --paper-2: #fffdf8;
+  --ink: #1b1512;
+  --ink-soft: #5a4e46;
   --maple: #c8102e;
-  --maple-deep: #8d1022;
-  --line: #e3d8cb;
-  --gold: #8d6a3f;
+  --maple-deep: #8f1022;
+  --line: #e6d9c8;
   color-scheme: light;
 }
 
 .dark {
-  --paper: #12100e;
-  --paper-2: #1c1916;
+  --paper: #14110f;
+  --paper-2: #1d1916;
   --ink: #f6f1ea;
-  --ink-soft: #cfc3b6;
-  --maple: #ff4d5e;
-  --maple-deep: #ffb3ba;
-  --line: #3a332c;
-  --gold: #e2c08a;
+  --ink-soft: #d2c4b6;
+  --maple: #ff4d5c;
+  --maple-deep: #c8102e;
+  --line: #3c342c;
   color-scheme: dark;
 }
 
@@ -34,7 +32,6 @@
   --color-maple: var(--maple);
   --color-maple-deep: var(--maple-deep);
   --color-line: var(--line);
-  --color-gold: var(--gold);
   --font-sans: var(--font-body), "Source Sans 3", sans-serif;
   --font-display: var(--font-display), Georgia, serif;
 }
@@ -79,10 +76,6 @@ h3,
 
 .btn-primary:hover {
   background: var(--maple-deep);
-}
-
-.dark .btn-primary:hover {
-  color: #1c1612;
 }
 
 .btn-ghost {
@@ -131,6 +124,15 @@ h3,
   text-underline-offset: 3px;
 }
 
+.path-next {
+  background: var(--maple);
+  color: white;
+}
+
+.path-next:hover {
+  background: var(--maple-deep);
+}
+
 .prose-guide ul,
 .prose-guide ol {
   display: flex;
@@ -145,6 +147,18 @@ h3,
 
 .prose-guide ol {
   list-style: decimal;
+}
+
+.prose-guide ul.rent-cards {
+  display: grid;
+  list-style: none;
+  padding-left: 0;
+}
+
+@media (min-width: 48rem) {
+  .prose-guide ul.rent-cards {
+    display: none;
+  }
 }
 
 .rent-table {
